@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10251d">
+<meta name="description" content="O Divulgador — anúncios da sua região em um só lugar.">
+<title>O DIVULGADOR | Sua região, em destaque</title>
+<style>
+:root{--ink:#17251e;--muted:#718078;--green:#173d2c;--lime:#c7f36b;--paper:#f5f7f2;--line:#e5eae3;--white:#fff;--orange:#f18b45}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+.topbar{background:var(--green);color:#dce9df;font-size:12px}.topbar .wrap{height:36px;display:flex;align-items:center;justify-content:space-between}.topbar strong{color:var(--lime);font-weight:700}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}.brandmark{width:42px;height:42px;background:var(--lime);border-radius:13px;display:grid;place-items:center;color:var(--green);font-size:23px;font-weight:950}.brandname{font-size:18px;letter-spacing:-.8px;font-weight:950;line-height:1}.brandname small{display:block;font-size:9px;letter-spacing:2.1px;color:var(--muted);margin-top:5px}.navlinks{display:flex;gap:27px;align-items:center}.navlinks a{font-size:13px;color:#526158;text-decoration:none;font-weight:650}.navlinks a:hover{color:var(--green)}.announce{background:var(--green);color:white;border:0;border-radius:10px;padding:12px 17px;font-size:12px;font-weight:800}.announce span{color:var(--lime);font-size:17px;margin-right:5px;vertical-align:-1px}
+.hero{background:var(--green);color:white;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:440px;height:440px;border:1px solid #ffffff18;border-radius:50%;right:-70px;top:-190px;box-shadow:0 0 0 55px #ffffff08,0 0 0 110px #ffffff05}.hero .wrap{padding:65px 0 59px;position:relative;z-index:1}.eyebrow{font-size:10px;letter-spacing:2.3px;text-transform:uppercase;color:var(--lime);font-weight:850;display:flex;align-items:center;gap:9px}.eyebrow:before{content:"";width:22px;height:2px;background:var(--lime)}h1{font-size:clamp(38px,6vw,66px);line-height:.99;letter-spacing:-3px;max-width:690px;margin:19px 0 17px;font-weight:900}h1 em{font-style:normal;color:var(--lime)}.hero p{font-size:15px;color:#c2d2c7;max-width:480px;line-height:1.65;margin:0}.searchbox{margin-top:31px;background:white;border-radius:13px;padding:7px;display:flex;max-width:620px;box-shadow:0 14px 40px #071b102e}.searchbox input{border:0;outline:0;flex:1;min-width:0;padding:0 14px;color:var(--ink);font-size:13px}.searchbox button{border:0;background:var(--lime);color:var(--green);font-size:12px;font-weight:900;border-radius:9px;padding:14px 20px}.hero-meta{display:flex;gap:22px;margin-top:25px;color:#a9c0b0;font-size:11px}.hero-meta b{color:white}
+main{padding:43px 0 75px}.sectionhead{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px;gap:20px}.kicker{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:#849187;font-weight:850}.sectionhead h2{font-size:25px;letter-spacing:-1px;margin:7px 0 0}.seeall{border:0;background:none;color:var(--green);font-size:12px;font-weight:850}
+.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:48px}.cat{border:1px solid var(--line);background:white;border-radius:14px;padding:17px 14px;text-align:left;transition:.2s;color:var(--ink)}.cat:hover,.cat.active{border-color:var(--green);background:#edf5e9;transform:translateY(-2px)}.cat .emoji{font-size:22px;display:block;margin-bottom:12px}.cat b{display:block;font-size:12px}.cat small{font-size:10px;color:var(--muted);display:block;margin-top:4px}
+.listing-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.listing-head h2{font-size:25px;letter-spacing:-1px;margin:0}.listing-head p{font-size:11px;color:var(--muted);margin:6px 0 0}.sort{border:1px solid var(--line);background:white;padding:10px 12px;border-radius:9px;font-size:11px;color:#59675e}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:.2s;cursor:pointer}.card:hover{transform:translateY(-4px);box-shadow:0 12px 30px #142a1b12}.photo{height:205px;position:relative;background:#e7ede5;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.card:hover .photo img{transform:scale(1.04)}.tag{position:absolute;top:12px;left:12px;background:var(--lime);color:var(--green);font-size:9px;font-weight:950;letter-spacing:.7px;text-transform:uppercase;padding:7px 9px;border-radius:6px}.heart{position:absolute;right:12px;top:12px;border:0;width:32px;height:32px;border-radius:50%;background:#ffffffed;color:#45544a;font-size:17px}.cardbody{padding:16px}.categoryline{font-size:9px;color:#839087;text-transform:uppercase;letter-spacing:1.3px;font-weight:850}.card h3{font-size:16px;letter-spacing:-.3px;margin:8px 0 7px}.price{font-size:20px;font-weight:950;letter-spacing:-.7px;color:var(--green)}.location{display:flex;align-items:center;gap:5px;color:#839087;font-size:10px;margin-top:12px}.cardfoot{border-top:1px solid #edf0ec;margin-top:14px;padding-top:12px;display:flex;justify-content:space-between;align-items:center;color:#849087;font-size:10px}.cardfoot b{color:var(--green);font-size:10px}
+.empty{grid-column:1/-1;text-align:center;background:white;border:1px dashed #cbd5ca;border-radius:14px;padding:40px;color:var(--muted);font-size:13px}.cta{margin-top:55px;background:#e8f0e4;border-radius:18px;padding:30px 34px;display:flex;justify-content:space-between;align-items:center;gap:20px}.cta h3{font-size:22px;letter-spacing:-.8px;margin:0 0 7px}.cta p{font-size:12px;color:#68766d;margin:0}.cta button{white-space:nowrap;background:var(--green);color:white;border:0;border-radius:10px;padding:14px 18px;font-size:11px;font-weight:850}
+footer{background:#10251d;color:#c1d0c5;padding:28px 0}.footerrow{display:flex;justify-content:space-between;gap:20px;align-items:center}.footerbrand{font-weight:950;color:white;letter-spacing:-.5px}.footerbrand span{color:var(--lime)}footer small{font-size:10px;color:#91a497}
+.modalback{position:fixed;inset:0;background:#07150f9c;z-index:30;display:none;align-items:center;justify-content:center;padding:18px}.modalback.open{display:flex}.modal{background:white;border-radius:17px;width:min(500px,100%);overflow:hidden;max-height:90vh;overflow-y:auto;position:relative}.modal img{width:100%;height:235px;object-fit:cover;display:block}.modalcontent{padding:22px}.modalcontent h2{font-size:24px;letter-spacing:-1px;margin:8px 0}.modalcontent p{color:#68766d;font-size:13px;line-height:1.6}.modalprice{font-size:25px;font-weight:950;color:var(--green)}.close{position:absolute;right:12px;top:12px;border:0;border-radius:50%;background:white;width:35px;height:35px;font-size:20px}.whats{width:100%;background:var(--green);color:white;border:0;border-radius:10px;padding:15px;font-size:12px;font-weight:900;margin-top:16px}
+@media(max-width:760px){.wrap{width:min(100% - 28px,600px)}.nav{height:65px}.navlinks{display:none}.hero .wrap{padding:51px 0 45px}.hero:after{right:-280px}.hero-meta{gap:12px;flex-wrap:wrap}.categories{grid-template-columns:repeat(3,1fr);gap:8px}.cat{padding:13px 11px}.cat .emoji{margin-bottom:8px}.cards{grid-template-columns:repeat(2,1fr);gap:10px}.photo{height:145px}.cardbody{padding:12px}.card h3{font-size:13px}.price{font-size:17px}.sectionhead h2,.listing-head h2{font-size:22px}.cta{padding:23px;display:block}.cta button{margin-top:18px}.footerrow{align-items:flex-start;flex-direction:column}.sort{font-size:10px;padding:8px}}
+@media(max-width:390px){.cards{grid-template-columns:1fr}.photo{height:190px}.categories{grid-template-columns:repeat(2,1fr)}.announce{padding:10px 11px}.brandname{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span>ANÚNCIOS DA SUA REGIÃO</span><span><strong>PERTO DE VOCÊ</strong> · Simples assim.</span></div></div>
+<header><div class="wrap nav">
+<a class="brand" href="#"><div class="brandmark">D.</div><div class="brandname">O DIVULGADOR<small>SUA REGIÃO EM DESTAQUE</small></div></a>
+<nav class="navlinks"><a href="#categorias">Categorias</a><a href="#anuncios">Anúncios</a><a href="#sobre">Como funciona</a></nav>
+<button class="announce" onclick="showAdvertise()"><span>＋</span> Anunciar</button>
+</div></header>
+<section class="hero"><div class="wrap">
+<div class="eyebrow">O comércio da nossa região</div>
+<h1>O que você procura.<br><em>Está mais perto.</em></h1>
+<p>Encontre produtos, serviços e oportunidades de pessoas e negócios da nossa região. Tudo em um só lugar.</p>
+<div class="searchbox"><input id="search" type="search" placeholder="O que você está procurando?" aria-label="Buscar anúncios"><button onclick="applySearch()">Buscar anúncio</button></div>
+<div class="hero-meta"><span>✳ <b>Anúncios locais</b></span><span>✳ Contato direto</span><span>✳ Fácil de encontrar</span></div>
+</div></section>
+<main class="wrap">
+<section id="categorias"><div class="sectionhead"><div><div class="kicker">Explore por assunto</div><h2>O que você procura hoje?</h2></div></div>
+<div class="categories">
+<button class="cat active" data-cat="Todos"><span class="emoji">✳️</span><b>Todos</b><small>Ver tudo</small></button>
+<button class="cat" data-cat="Imóveis"><span class="emoji">🏡</span><b>Imóveis</b><small>Casas e terrenos</small></button>
+<button class="cat" data-cat="Veículos"><span class="emoji">🏍️</span><b>Veículos</b><small>Carros e motos</small></button>
+<button class="cat" data-cat="Alimentação"><span class="emoji">🍔</span><b>Alimentação</b><small>Comidas e lanches</small></button>
+<button class="cat" data-cat="Serviços"><span class="emoji">🛠️</span><b>Serviços</b><small>Profissionais</small></button>
+</div></section>
+<section id="anuncios"><div class="listing-head"><div><div class="kicker">Oportunidades da região</div><h2>Anúncios em destaque</h2><p id="resultcount">Confira o que está sendo anunciado por aqui.</p></div><select class="sort" id="sort" aria-label="Ordenar anúncios"><option value="featured">Em destaque</option><option value="low">Menor preço</option><option value="high">Maior preço</option></select></div>
+<div class="cards" id="cards"></div></section>
+<section class="cta" id="sobre"><div><h3>Tem algo para anunciar?</h3><p>Seu produto ou serviço pode aparecer aqui e chegar a mais pessoas da região.</p></div><button onclick="showAdvertise()">Quero anunciar →</button></section>
+</main>
+<footer><div class="wrap footerrow"><div class="footerbrand">O <span>DIVULGADOR</span></div><small>Uma vitrine regional. Feita para aproximar pessoas e oportunidades.</small><small>© 2026 O Divulgador</small></div></footer>
+<div class="modalback" id="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="close" onclick="closeModal()">×</button><img id="modalimg" alt=""><div class="modalcontent"><div class="categoryline" id="modalcat"></div><h2 id="modaltitle"></h2><div class="modalprice" id="modalprice"></div><p id="modaldesc"></p><div class="location" id="modallocation"></div><button class="whats" onclick="contactDemo()">Conversar com anunciante pelo WhatsApp ↗</button></div></div></div>
+<script>
+const ads=[
+{id:1,cat:"Imóveis",title:"Terreno 7 × 25 m",price:18000,priceText:"R$ 18.000",place:"Santa Maria da Boa Vista e região",desc:"Terreno com boa localização, ideal para construir. Entre em contato para saber mais.",image:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80",featured:true},
+{id:2,cat:"Veículos",title:"Moto em ótimo estado",price:12500,priceText:"R$ 12.500",place:"Na região",desc:"Anúncio demonstrativo. Consulte informações, documentação e condições diretamente com o anunciante.",image:"https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=80",featured:true},
+{id:3,cat:"Alimentação",title:"Lanches e hambúrgueres",price:15,priceText:"A partir de R$ 15",place:"Atendimento local",desc:"Lanches preparados na hora. Consulte o cardápio e a disponibilidade pelo contato do anunciante.",image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80",featured:true},
+{id:4,cat:"Serviços",title:"Serviços de manutenção",price:80,priceText:"A combinar",place:"Atendimento na região",desc:"Serviços e pequenos reparos. Descreva o que precisa para consultar disponibilidade e orçamento.",image:"https://images.unsplash.com/photo-1581244277943-fe4a9c777189?auto=format&fit=crop&w=900&q=80",featured:false},
+{id:5,cat:"Imóveis",title:"Casa à venda",price:95000,priceText:"R$ 95.000",place:"Cidades próximas",desc:"Anúncio demonstrativo de imóvel. Entre em contato para receber detalhes e combinar uma visita.",image:"https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80",featured:false},
+{id:6,cat:"Alimentação",title:"Bolos por encomenda",price:35,priceText:"A partir de R$ 35",place:"Produção local",desc:"Bolos feitos por encomenda. Consulte sabores, tamanhos e prazo com o anunciante.",image:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80",featured:false}
+];
+let activeCat="Todos",query="",selected=null;
+const cards=document.getElementById("cards");
+function render(){
+ let list=ads.filter(a=>(activeCat==="Todos"||a.cat===activeCat)&&(a.title+" "+a.cat+" "+a.place).toLowerCase().includes(query));
+ const sort=document.getElementById("sort").value;
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);else if(sort==="high")list.sort((a,b)=>b.price-a.price);else list.sort((a,b)=>Number(b.featured)-Number(a.featured));
+ document.getElementById("resultcount").textContent=list.length+" anúncio(s) encontrado(s) · Demonstração visual";
+ cards.innerHTML=list.length?list.map(a=>`<article class="card" onclick="openAd(${a.id})"><div class="photo"><img src="${a.image}" alt="" loading="lazy"><span class="tag">${a.featured?"Destaque":a.cat}</span><button class="heart" aria-label="Favoritar" onclick="event.stopPropagation();this.textContent=this.textContent==='♡'?'♥':'♡'">♡</button></div><div class="cardbody"><div class="categoryline">${a.cat}</div><h3>${a.title}</h3><div class="price">${a.priceText}</div><div class="location">⌖ ${a.place}</div><div class="cardfoot"><span>O Divulgador · Anúncio</span><b>Ver detalhes →</b></div></div></article>`).join(""):'<div class="empty">Não encontramos anúncios com esse filtro.<br>Tente outra palavra ou categoria.</div>';
+}
+function applySearch(){query=document.getElementById("search").value.trim().toLowerCase();render();document.getElementById("anuncios").scrollIntoView({behavior:"smooth"});}
+document.getElementById("search").addEventListener("keydown",e=>{if(e.key==="Enter")applySearch()});
+document.querySelectorAll(".cat").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));b.classList.add("active");activeCat=b.dataset.cat;render();}));
+document.getElementById("sort").addEventListener("change",render);
+function openAd(id){selected=ads.find(a=>a.id===id);document.getElementById("modalimg").src=selected.image;document.getElementById("modalcat").textContent=selected.cat;document.getElementById("modaltitle").textContent=selected.title;document.getElementById("modalprice").textContent=selected.priceText;document.getElementById("modaldesc").textContent=selected.desc;document.getElementById("modallocation").textContent="⌖ "+selected.place;document.getElementById("modalback").classList.add("open");}
+function closeModal(){document.getElementById("modalback").classList.remove("open")}
+function contactDemo(){alert("Esta é uma prévia de demonstração. O contato real de WhatsApp será configurado quando os anúncios verdadeiros forem cadastrados.");}
+function showAdvertise(){alert("A área de cadastro de anúncios será conectada ao painel administrativo na próxima etapa. Esta prévia ainda não recebe anúncios reais.");}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+render();
+</script>
+</body></html>
