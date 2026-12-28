@@ -1,22 +1,31 @@
 # O DIVULGADOR
 
-Vitrine regional de anúncios, com foco em aproximar compradores e anunciantes da própria região.
+Vitrine regional de anúncios para aproximar compradores e anunciantes do povoado e das cidades próximas.
 
-## Prévia atual
+## Prévia disponível
 
-A primeira entrega é um protótipo visual responsivo, feito em HTML, CSS e JavaScript puro para abrir rapidamente no navegador.
+- `index.html`: vitrine pública com categorias, pesquisa, ordenação e detalhes de anúncios.
+- `admin.html`: demonstração visual do painel de gestão.
 
-Inclui:
-- Vitrine de anúncios demonstrativos
-- Categorias e busca
-- Ordenação por preço
-- Detalhes do anúncio em janela
-- Layout adaptado para celular e computador
+## O que já está no protótipo
 
-## Importante
+- Layout responsivo para celular e computador.
+- Categorias: imóveis, veículos, alimentação, produtos e serviços.
+- Pesquisa e ordenação por preço.
+- Cartões de anúncios e janela de detalhes.
+- Link interno compartilhável para abrir um anúncio específico (formato `#anuncio-ID`).
+- Prévia visual do painel administrativo.
 
-Os anúncios e contatos desta versão são demonstrativos. Ainda não existe painel administrativo real, banco de dados, armazenamento de fotos ou integração com WhatsApp. Esses recursos serão implementados na próxima etapa, com persistência em nuvem.
+## O que ainda não está pronto
+
+Os anúncios atuais são exemplos fictícios. O painel também é apenas visual. Ainda não há autenticação segura, cadastro/edição real, banco de dados, upload de fotos, métricas reais ou integração com WhatsApp. Não use o painel como ferramenta de produção.
+
+## Próxima etapa técnica
+
+Transformar o protótipo em aplicação com backend e banco de dados em nuvem, autenticação exclusiva do responsável, cadastro e moderação de anúncios, armazenamento de imagens e links públicos próprios para cada anúncio.
+
+A publicação na Vercel só deve acontecer depois de uma prévia local testável e da aprovação do responsável pelo projeto.
 
 ## Abrir
 
-Abra o arquivo `index.html` no navegador ou use a prévia do ambiente de desenvolvimento. Não há etapa de publicação automática.
+Baixe ou clone o repositório e abra `index.html` no navegador. Para ver a demonstração do painel, abra `admin.html`.
