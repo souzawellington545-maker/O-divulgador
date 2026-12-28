@@ -44,6 +44,7 @@ footer{background:#10251d;color:#c1d0c5;padding:28px 0}.footerrow{display:flex;j
 <button class="cat" data-cat="Imóveis"><span class="emoji">🏡</span><b>Imóveis</b><small>Casas e terrenos</small></button>
 <button class="cat" data-cat="Veículos"><span class="emoji">🏍️</span><b>Veículos</b><small>Carros e motos</small></button>
 <button class="cat" data-cat="Alimentação"><span class="emoji">🍔</span><b>Alimentação</b><small>Comidas e lanches</small></button>
+<button class="cat" data-cat="Produtos"><span class="emoji">🛍️</span><b>Produtos</b><small>Itens à venda</small></button>
 <button class="cat" data-cat="Serviços"><span class="emoji">🛠️</span><b>Serviços</b><small>Profissionais</small></button>
 </div></section>
 <section id="anuncios"><div class="listing-head"><div><div class="kicker">Oportunidades da região</div><h2>Anúncios em destaque</h2><p id="resultcount">Confira o que está sendo anunciado por aqui.</p></div><select class="sort" id="sort" aria-label="Ordenar anúncios"><option value="featured">Em destaque</option><option value="low">Menor preço</option><option value="high">Maior preço</option></select></div>
@@ -59,7 +60,8 @@ const ads=[
 {id:3,cat:"Alimentação",title:"Lanches e hambúrgueres",price:15,priceText:"A partir de R$ 15",place:"Atendimento local",desc:"Lanches preparados na hora. Consulte o cardápio e a disponibilidade pelo contato do anunciante.",image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80",featured:true},
 {id:4,cat:"Serviços",title:"Serviços de manutenção",price:80,priceText:"A combinar",place:"Atendimento na região",desc:"Serviços e pequenos reparos. Descreva o que precisa para consultar disponibilidade e orçamento.",image:"https://images.unsplash.com/photo-1581244277943-fe4a9c777189?auto=format&fit=crop&w=900&q=80",featured:false},
 {id:5,cat:"Imóveis",title:"Casa à venda",price:95000,priceText:"R$ 95.000",place:"Cidades próximas",desc:"Anúncio demonstrativo de imóvel. Entre em contato para receber detalhes e combinar uma visita.",image:"https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80",featured:false},
-{id:6,cat:"Alimentação",title:"Bolos por encomenda",price:35,priceText:"A partir de R$ 35",place:"Produção local",desc:"Bolos feitos por encomenda. Consulte sabores, tamanhos e prazo com o anunciante.",image:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80",featured:false}
+{id:6,cat:"Alimentação",title:"Bolos por encomenda",price:35,priceText:"A partir de R$ 35",place:"Produção local",desc:"Bolos feitos por encomenda. Consulte sabores, tamanhos e prazo com o anunciante.",image:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80",featured:false},
+{id:7,cat:"Produtos",title:"Produtos para sua casa",price:50,priceText:"A partir de R$ 50",place:"Santa Maria da Boa Vista e região",desc:"Exemplo demonstrativo de produtos anunciados por vendedores da região. Consulte disponibilidade e detalhes.",image:"https://images.unsplash.com/photo-1600219062292-5f9f2e6a7a10?auto=format&fit=crop&w=900&q=80",featured:false}
 ];
 let activeCat="Todos",query="",selected=null;
 const cards=document.getElementById("cards");
@@ -74,11 +76,14 @@ function applySearch(){query=document.getElementById("search").value.trim().toLo
 document.getElementById("search").addEventListener("keydown",e=>{if(e.key==="Enter")applySearch()});
 document.querySelectorAll(".cat").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));b.classList.add("active");activeCat=b.dataset.cat;render();}));
 document.getElementById("sort").addEventListener("change",render);
-function openAd(id){selected=ads.find(a=>a.id===id);document.getElementById("modalimg").src=selected.image;document.getElementById("modalcat").textContent=selected.cat;document.getElementById("modaltitle").textContent=selected.title;document.getElementById("modalprice").textContent=selected.priceText;document.getElementById("modaldesc").textContent=selected.desc;document.getElementById("modallocation").textContent="⌖ "+selected.place;document.getElementById("modalback").classList.add("open");}
-function closeModal(){document.getElementById("modalback").classList.remove("open")}
+function openAd(id){selected=ads.find(a=>a.id===id);if(!selected)return;history.replaceState(null,"","#anuncio-"+id);document.getElementById("modalimg").src=selected.image;document.getElementById("modalcat").textContent=selected.cat;document.getElementById("modaltitle").textContent=selected.title;document.getElementById("modalprice").textContent=selected.priceText;document.getElementById("modaldesc").textContent=selected.desc;document.getElementById("modallocation").textContent="⌖ "+selected.place;document.getElementById("modalback").classList.add("open");}
+function closeModal(){document.getElementById("modalback").classList.remove("open");if(location.hash.startsWith("#anuncio-"))history.replaceState(null,"",location.pathname+location.search)}
 function contactDemo(){alert("Esta é uma prévia de demonstração. O contato real de WhatsApp será configurado quando os anúncios verdadeiros forem cadastrados.");}
 function showAdvertise(){alert("A área de cadastro de anúncios será conectada ao painel administrativo na próxima etapa. Esta prévia ainda não recebe anúncios reais.");}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+function openSharedAd(){const match=location.hash.match(/^#anuncio-(\\d+)$/);if(match)openAd(Number(match[1]));}
+window.addEventListener("hashchange",openSharedAd);
 render();
+openSharedAd();
 </script>
 </body></html>
