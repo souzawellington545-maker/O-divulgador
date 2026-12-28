@@ -1,31 +1,20 @@
 # O DIVULGADOR
 
-Vitrine regional de anúncios para aproximar compradores e anunciantes do povoado e das cidades próximas.
+Ferramenta particular para trabalho autônomo de divulgação. O responsável cadastra as informações dos clientes, organiza seus anúncios, gera cards em PNG e compartilha pelo WhatsApp.
 
-## Prévia disponível
+## O que esta versão faz
 
-- `index.html`: vitrine pública com categorias, pesquisa, ordenação e detalhes de anúncios.
-- `admin.html`: demonstração visual do painel de gestão.
+- Cadastro de anúncio com título, categoria, preço, descrição, localização, contato e foto.
+- Prévia visual do card enquanto os dados são preenchidos.
+- Geração e download de card PNG no formato vertical 4:5.
+- Compartilhamento pelo menu nativo do celular quando o navegador oferece suporte.
+- Lista de anúncios salvos, pesquisa, edição e exclusão.
+- Armazenamento local no navegador via IndexedDB; os dados ficam neste dispositivo/navegador.
 
-## O que já está no protótipo
+## Importante
 
-- Layout responsivo para celular e computador.
-- Categorias: imóveis, veículos, alimentação, produtos e serviços.
-- Pesquisa e ordenação por preço.
-- Cartões de anúncios e janela de detalhes.
-- Link interno compartilhável para abrir um anúncio específico (formato `#anuncio-ID`).
-- Prévia visual do painel administrativo.
+Esta versão é uma ferramenta individual e não é um marketplace. Não há área pública, contas de vendedores nem publicação automática de anúncios na internet. Os anúncios e fotos ficam salvos localmente neste navegador. Para usar os mesmos dados em celular e computador, será necessária uma próxima etapa com banco de dados e armazenamento em nuvem.
 
-## O que ainda não está pronto
+## Prévia
 
-Os anúncios atuais são exemplos fictícios. O painel também é apenas visual. Ainda não há autenticação segura, cadastro/edição real, banco de dados, upload de fotos, métricas reais ou integração com WhatsApp. Não use o painel como ferramenta de produção.
-
-## Próxima etapa técnica
-
-Transformar o protótipo em aplicação com backend e banco de dados em nuvem, autenticação exclusiva do responsável, cadastro e moderação de anúncios, armazenamento de imagens e links públicos próprios para cada anúncio.
-
-A publicação na Vercel só deve acontecer depois de uma prévia local testável e da aprovação do responsável pelo projeto.
-
-## Abrir
-
-Baixe ou clone o repositório e abra `index.html` no navegador. Para ver a demonstração do painel, abra `admin.html`.
+A branch `preview` é usada para testes. A branch principal/produção não deve ser atualizada sem aprovação explícita.
