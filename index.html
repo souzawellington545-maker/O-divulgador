@@ -54,7 +54,11 @@ function generate(){
  const sets=level==='iniciante'?2:level==='avancado'?4:3;
  current=days.map((day,i)=>{
   const [name,groups]=templates[i%templates.length];
-  const exercises=groups.flatMap(g=>pick(library[g],g==='Pernas'?2:1).map(([title,reps])=>({title,reps,group:g,sets,rest:g==='Pernas'?'90–120 s':'60–90 s'})));
+  const fullBodyCounts={Peito:1,Costas:1,Pernas:2,Ombros:1,Bíceps:0,Tríceps:0,Core:1};
+  const abUpperCounts={Peito:2,Costas:2,Pernas:0,Ombros:2,Bíceps:1,Tríceps:1,Core:0};
+  const abLowerCounts={Peito:0,Costas:0,Pernas:4,Ombros:0,Bíceps:0,Tríceps:0,Core:2};
+  const counts=split==='full'?fullBodyCounts:split==='ab'?(name.startsWith('A')?abUpperCounts:abLowerCounts):{Peito:3,Costas:3,Pernas:4,Ombros:2,Bíceps:2,Tríceps:2,Core:1};
+  const exercises=groups.flatMap(g=>pick(library[g],counts[g]??1).map(([title,reps])=>({title,reps,group:g,sets,rest:g==='Pernas'?'90–120 s':'60–90 s'})));
   const purpose={ 'Corpo todo':'Estimula os principais grupos musculares numa única sessão, com estímulo geral do corpo.', 'A · Superior':'Trabalha peito, costas, ombros e braços, desenvolvendo a força da parte superior.', 'B · Inferior':'Trabalha pernas e região central do corpo, contribuindo para força e estabilidade.', 'A · Peito e tríceps':'Foco nos músculos do peito e na parte posterior dos braços.', 'B · Costas e bíceps':'Foco nas costas e nos músculos que auxiliam os movimentos de puxar.', 'C · Pernas e ombros':'Combina o trabalho das pernas com os músculos dos ombros.', 'C · Pernas':'Foco na musculatura das pernas e no core para força e estabilidade.', 'D · Ombros e complementos':'Foco nos ombros e no core, complementando os outros dias.'};return {day,name,purpose:purpose[name]||'Trabalha os grupos musculares indicados nos exercícios desta sessão.',exercises};
  });
  render();
