@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10251d"><title>Painel do Professor | Treinos</title>
+<style>
+:root{--green:#173d2c;--lime:#c7f36b;--paper:#f4f7f2;--ink:#17251e;--muted:#718078;--line:#e3e9e1;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}.top{background:var(--green);color:#fff;padding:17px max(20px,calc((100% - 1080px)/2));display:flex;justify-content:space-between;align-items:center}.brand{font-weight:900;letter-spacing:-.5px}.brand span{color:var(--lime)}.top small{color:#d3dfd5;font-size:11px}.wrap{max-width:1080px;margin:32px auto;padding:0 20px}.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#819087;font-weight:850}.head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:8px 0 24px}.head h1{font-size:clamp(27px,4vw,38px);letter-spacing:-1.6px;margin:0}.head p{font-size:13px;color:var(--muted);margin:8px 0 0}.pill{background:#e7f2df;color:#365f2b;padding:8px 11px;border-radius:30px;font-size:10px;font-weight:800}.layout{display:grid;grid-template-columns:330px 1fr;gap:18px}.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:20px}.panel h2{font-size:16px;margin:0 0 16px}.field{margin:14px 0}.field label{display:block;font-size:11px;font-weight:800;margin-bottom:7px}.field input,.field select{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font-size:13px}.days{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.day{border:1px solid var(--line);border-radius:9px;padding:10px;font-size:11px;font-weight:750;display:flex;gap:7px;align-items:center}.day input{accent-color:var(--green)}.generate{width:100%;border:0;border-radius:10px;background:var(--green);color:white;padding:15px;font-weight:900;font-size:12px;margin-top:12px;cursor:pointer}.generate span{color:var(--lime)}.hint{font-size:10px;color:var(--muted);line-height:1.5;margin:12px 0 0}.empty{min-height:300px;display:grid;place-items:center;text-align:center;color:var(--muted);padding:35px}.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:8px}.workout-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.workout-head h2{margin:0}.subtle{font-size:10px;color:var(--muted)}.dayblock{border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}.daytitle{padding:12px 14px;background:#f7f9f5;display:flex;justify-content:space-between;font-size:12px;font-weight:850}.exercise{padding:12px 14px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}.exercise strong{display:block;font-size:12px}.exercise small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.exercise select{border:1px solid var(--line);border-radius:7px;padding:7px;font-size:10px;background:white}.actions{display:flex;gap:8px;margin-top:16px}.secondary,.approve{flex:1;border:1px solid var(--line);border-radius:9px;padding:12px;font-size:11px;font-weight:850;cursor:pointer;background:white;color:var(--green)}.approve{background:var(--lime);border-color:var(--lime)}.notice{margin-top:17px;padding:13px 15px;border-radius:10px;background:#fff6df;color:#775d20;font-size:10px;line-height:1.5}.notice b{color:#5e4818}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.wrap{margin:23px auto}.head{align-items:flex-start;flex-direction:column}.top{padding:15px 18px}.panel{padding:16px}}
+</style></head>
+<body>
+<header class="top"><div class="brand">TREINO<span> CERTO</span> · PROFESSOR</div><small>Planejamento de treinos</small></header>
+<main class="wrap">
+<div class="eyebrow">Área do professor</div><div class="head"><div><h1>Monte o treino sem perder tempo.</h1><p>Escolha os dias e o foco. Gere uma sugestão e revise cada exercício antes de liberar.</p></div><span class="pill">BIBLIOTECA INICIAL</span></div>
+<div class="layout">
+<section class="panel"><h2>Configurar treino</h2>
+<div class="field"><label for="student">Aluno (opcional nesta prévia)</label><input id="student" placeholder="Nome do aluno"></div>
+<div class="field"><label for="level">Nível</label><select id="level"><option value="iniciante">Iniciante</option><option value="intermediario" selected>Intermediário</option><option value="avancado">Avançado</option></select></div>
+<div class="field"><label for="focus">Divisão do treino</label><select id="focus"><option value="auto">Automática conforme os dias</option><option value="full">Corpo todo</option><option value="ab">A / B</option><option value="abc">A / B / C</option><option value="abcd">A / B / C / D</option></select></div>
+<div class="field"><label>Dias de treino</label><div class="days">
+<label class="day"><input type="checkbox" value="Segunda" checked>Segunda</label><label class="day"><input type="checkbox" value="Terça" checked>Terça</label><label class="day"><input type="checkbox" value="Quarta">Quarta</label><label class="day"><input type="checkbox" value="Quinta" checked>Quinta</label><label class="day"><input type="checkbox" value="Sexta">Sexta</label><label class="day"><input type="checkbox" value="Sábado">Sábado</label>
+</div></div>
+<button class="generate" onclick="generate()">✦ GERAR TREINO</button>
+<p class="hint">O gerador monta uma sugestão inicial com exercícios, séries, repetições e descanso. O professor continua responsável por avaliar e ajustar o plano.</p>
+</section>
+<section class="panel" id="result"><div class="empty"><div><b>Seu treino aparecerá aqui</b>Configure os dias e aperte GERAR TREINO.</div></div></section>
+</div>
+<div class="notice"><b>Importante:</b> esta é a primeira etapa visual e interativa. Os treinos ainda não são salvos em nuvem nem compartilhados com alunos. Login, banco de dados e links individuais serão conectados antes de usar com alunos reais.</div>
+</main>
+<script>
+const library={
+Peito:[["Supino reto com barra","8–12"],["Supino inclinado com halteres","10–12"],["Crucifixo na máquina","12–15"],["Crossover na polia","12–15"],["Flexão de braços","8–15"]],
+Costas:[["Puxada frontal","10–12"],["Remada baixa","10–12"],["Remada unilateral com halter","10–12"],["Pulldown na polia","12–15"],["Remada articulada","10–12"]],
+Pernas:[["Agachamento livre","8–12"],["Leg press","10–15"],["Cadeira extensora","12–15"],["Mesa flexora","10–15"],["Levantamento terra romeno","8–12"],["Panturrilha em pé","12–20"]],
+Ombros:[["Desenvolvimento com halteres","8–12"],["Elevação lateral","12–15"],["Crucifixo inverso","12–15"],["Elevação frontal","10–12"]],
+Bíceps:[["Rosca direta","10–12"],["Rosca alternada","10–12"],["Rosca martelo","10–12"]],
+Tríceps:[["Tríceps na polia","10–15"],["Tríceps francês","10–12"],["Tríceps testa","10–12"]],
+Core:[["Prancha","20–40 s"],["Abdominal curto","12–20"],["Elevação de pernas","10–15"]]
+};
+const splits={
+full:[["Corpo todo",["Pernas","Peito","Costas","Ombros","Core"]]],
+ab:[["A · Superior",["Peito","Costas","Ombros","Bíceps","Tríceps"]],["B · Inferior",["Pernas","Core"]]],
+abc:[["A · Peito e tríceps",["Peito","Tríceps"]],["B · Costas e bíceps",["Costas","Bíceps"]],["C · Pernas e ombros",["Pernas","Ombros","Core"]]],
+abcd:[["A · Peito e tríceps",["Peito","Tríceps"]],["B · Costas e bíceps",["Costas","Bíceps"]],["C · Pernas",["Pernas","Core"]],["D · Ombros e complementos",["Ombros","Core"]]]
+};
+let current=[];
+function pick(arr,n){const copy=[...arr].sort(()=>Math.random()-.5);return copy.slice(0,n)}
+function generate(){
+ const days=[...document.querySelectorAll('.days input:checked')].map(x=>x.value);
+ if(!days.length){alert('Escolha pelo menos um dia de treino.');return}
+ const level=document.getElementById('level').value, choice=document.getElementById('focus').value;
+ const split=choice==='auto'?(days.length===1?'full':days.length===2?'ab':days.length===3?'abc':'abcd'):choice;
+ const templates=splits[split]||splits.full;
+ const sets=level==='iniciante'?2:level==='avancado'?4:3;
+ current=days.map((day,i)=>{
+  const [name,groups]=templates[i%templates.length];
+  const exercises=groups.flatMap(g=>pick(library[g],g==='Pernas'?2:1).map(([title,reps])=>({title,reps,group:g,sets,rest:g==='Pernas'?'90–120 s':'60–90 s'})));
+  return {day,name,exercises};
+ });
+ render();
+}
+function render(){
+ const el=document.getElementById('result');
+ el.innerHTML='<div class="workout-head"><div><h2>Treino sugerido</h2><span class="subtle">'+current.length+' dia(s) · revise antes de liberar</span></div><span class="pill">RASCUNHO</span></div>'+current.map((d,di)=>'<div class="dayblock"><div class="daytitle"><span>'+d.day+' · '+d.name+'</span><span>'+d.exercises.length+' exercícios</span></div>'+d.exercises.map((e,ei)=>'<div class="exercise"><div><strong>'+e.title+'</strong><small>'+e.group+' · '+e.sets+' séries · '+e.reps+' repetições · descanso '+e.rest+'</small></div><select aria-label="Séries" onchange="changeSets('+di+','+ei+',this.value)"><option value="2" '+(e.sets===2?'selected':'')+'>2 séries</option><option value="3" '+(e.sets===3?'selected':'')+'>3 séries</option><option value="4" '+(e.sets===4?'selected':'')+'>4 séries</option></select></div>').join('')+'</div>').join('')+'<div class="actions"><button class="secondary" onclick="generate()">Gerar outra sugestão</button><button class="approve" onclick="approve()">Aprovar rascunho</button></div>';
+}
+function changeSets(d,e,v){current[d].exercises[e].sets=Number(v);render()}
+function approve(){alert('Rascunho revisado nesta prévia. A publicação para o aluno será ativada quando o login e o banco de dados estiverem conectados.');}
+</script></body></html>
